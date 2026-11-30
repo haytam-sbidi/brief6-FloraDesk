@@ -1,0 +1,221 @@
+*{
+    margin: 0px;
+    font-family: "Inter", sans-serif;
+}
+header{
+    display: flex;
+    padding: 15px;
+    background-color: #A8C66C;
+    gap: 10px;
+}
+.logo-img{
+    width: 40px;
+    height: 40px;
+}
+.logo-txt-main{
+    font-size: 22px;
+    color: #1b2a1f;
+    font-weight: bolder;
+}
+.logo-txt-sub{
+    color: #4B5B50;
+    font-size: 13px;
+}
+main{
+    background-color: #F6F8F3;
+    padding: 20px;
+}
+.meteo{
+    border-radius: 20px;
+    border: 1px solid #D9E3DA;
+    padding: 15px;
+    background-color: #ffffff;
+}
+.meteo-title{
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+.flex-it{
+    display: flex;
+}
+.gap{
+    gap: 10px;
+}
+.space{
+    justify-content: space-between;
+}
+.meteo-search{
+    font-size: 12;
+}
+.meteo-select{
+    border: 1px solid #7C8D80;
+    border-radius: 10px;
+    height: 35px;
+    margin-top: 5px;
+}
+.heat{
+    font-size: 44px;
+    font-weight: 700;
+    margin-top: 10px;
+}
+.wind{
+    font-size: 13px;
+    color: #4B5B50;
+    margin-top: 10px;
+}
+.observation{
+    font-size: 14px;
+    font-weight: 500;
+    color: #6B3A04;
+    background-color: #FEF3C7;
+    border-radius: 7px;
+    padding: 10px;
+    margin-top: 10px;
+}
+.dashboard-card{
+    border: 1px solid #D9E3DA;
+    border-radius: 10px;
+    background-color: #ffffff;
+    padding: 8px;
+    margin-top: 6px;
+}
+.card-title{
+    font-size: 13px;
+    font-weight: 300;
+    color: #4B5B50;
+}
+.card-value{
+    font-size: 28px;
+    font-weight: bolder;
+}
+.filter-item{
+    margin-top: 8px;
+}
+.filter-name{
+    font-size: 12px;
+    font-weight: 400;
+}
+.filter-input{
+    width: 100%;
+    height: 35px;
+    border: 1px solid #7C8D80;
+    border-radius: 10px;
+}
+.btn{
+    font-size: 14px;
+    font-weight: 400;
+    color: #ffffff;
+    width: 100%;
+    height: 35px;
+    background-color: #2F6B3F;
+    border: 1px solid #2F6B3F;
+    border-radius: 8px;
+}
+.change-form{
+    border: 1px solid #D9E3DA;
+    border-radius: 10px;
+    background-color: #ffffff;
+    padding: 8px;
+}
+.form-title{
+    font-size: 16px;
+    font-weight: 500;
+}
+.form-label{
+    font-size: 12px;
+    font-weight: 400;
+    color: #3B4A3F;
+}
+.form-input{
+    border: 1px solid #D9E3DA;
+    border-radius: 10px;
+    height: 35px;
+    width: 100%;
+}
+.marg{
+    margin-top: 10px;
+}
+.line{
+    justify-self: center;
+    width: 100%;
+    height: 0px;
+    border: 1px solid #D9E3DA;
+    margin: 10px;
+}
+.affichage{
+    margin-top: 10px;
+}
+.affichage-card{
+    border: 1px solid #D9E3DA;
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+}
+.img{
+    height: 100%;
+    width: 100%;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+.affichage-info{
+    padding: 10px;
+}
+.justify{
+    justify-content: space-between;
+}
+.affichage-card-name{
+    font-size: 16px;
+    font-weight: bold;
+}
+.affichage-card-state{
+    font-size: 12px;
+    font-weight: bold;
+    color: #912018;
+    padding: 3px;
+    border: 1px solid #FEE4E2;
+    border-radius: 10px;
+    background-color: #FEE4E2;
+}
+.affichage-card-smart{
+    font-size: 13px;
+    color: #4B5B50;
+    font-weight: 300;
+}
+.genre{
+    padding: 3px;
+    font-size: 12px;
+    font-weight: 400;
+    color: #25502F;
+    border-radius: 20px;
+    background-color: #E4EFE5;   
+}
+.stock{
+    font-size: 14px;
+    font-weight: bold;
+}
+.stock-rupture{
+    font-size: 14px;
+    font-weight: bold;
+    color: #912018;
+}
+.price{
+    font-size: 14px;
+    font-weight: bold;
+}
+.modify{
+    width: 50%;
+    height: 40px;
+    background-color: #ffffff;
+    border: 2px solid #2F6B3F;
+    border-radius: 10px;
+    color: #2F6B3F;
+}
+.delete{
+    width: 50%;
+    height: 40px;
+    background-color: #ffffff;
+    border: 2px solid #B42318;
+    border-radius: 10px;
+    color: #B42318;
+}

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraDesk</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <div>
+            <img class="logo-img" src="assets/floradesk-logo.svg" alt="">
+        </div>
+        <div class="logo-txt">
+            <p class="logo-txt-main">FloraDesk</p>
+            <p class="logo-txt-sub">Inventaire de la pépinière</p>
+        </div>
+    </header>
+    <main class="gap">
+        <section class="meteo">
+            <p class="meteo-title">Météo de la pépinière</p>
+            <div class="flex-it gap ">
+                <div>
+                    <label class="meteo-search">Ville</label><br>
+                    <select name="" id="" class="meteo-select">
+                        <option value="">select ville</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="meteo-search">Rechercher une ville</label><br>
+                    <input type="text" placeholder="Ex.Nador" class="meteo-select">
+                </div>
+            </div>
+            <p class="heat">24 °C</p>
+            <p class="wind">Ciel dégagé · Vent 14 km/h · Précip. 0 mm</p>
+            <p class="observation">Forte chaleur : surveiller l’hydratation</p>
+        </section>
+        <section class="dashboard">
+            <div class="dashboard-card">
+                <p class="card-title">Références</p>
+                <p class="card-value">18</p>
+            </div>
+            <div class="dashboard-card">
+                <p class="card-title">Unités en stock</p>
+                <p class="card-value">412</p>
+            </div>
+            <div class="dashboard-card">
+                <p class="card-title">Valeur totale</p>
+                <p class="card-value">38 450 DH</p>
+            </div>
+        </section>
+        <section class="filter">
+            <form action="" class="filter-form">
+                <div class="filter-item">
+                    <label for="" class="filter-name">Recherche</label><br>
+                    <input type="text" class="filter-input">
+                </div>
+                <div class="filter-item">
+                    <label for="" class="filter-name">Catégorie</label><br>
+                    <select name="" id="" class="filter-input">
+                        <option value="">tout</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label for="" class="filter-name">Tri</label><br>
+                    <select name="" id="" class="filter-input">
+                        <option value="">Nom(A-Z)</option>
+                    </select>
+                </div>
+                <button class="filter-item btn">reset</button>
+            </form>
+        </section>
+        <section>
+            <div class="line"></div>
+            <button id="addbtn" class="btn">Ajouter une plante</button>
+            <dialog class="change-form">
+                <p class="form-title">Ajouter / modifier une plante</p>
+                <div>
+                    <label for="" class="form-label">Nom</label><br>
+                    <input type="text" class="form-input">
+                </div>
+                <div>
+                    <label for="" class="form-label">Catégorie</label><br>
+                    <select name="" id="" class="form-input">
+                        <option value=""></option>
+                    </select>
+                </div>
+                <div>
+                    <label for="" class="form-label">Exposition</label><br>
+                    <select name="" id="" class="form-input">
+                        <option value=""></option>
+                    </select>
+                </div>
+                <div class="flex-it gap">
+                    <div>
+                        <label for="" class="form-label">Quantité</label><br>
+                        <input type="text" class="form-input">
+                    </div>
+                    <div>
+                        <label for="" class="form-label">Prix/Unitée (DH)</label><br>
+                        <input type="text" class="form-input">
+                    </div>
+                </div>
+                <div>
+                    <label for="" class="form-label">URL image (optionnelle)</label><br>
+                    <input type="text" class="form-input">
+                </div>
+                <button class="btn marg">Enregistrer</button>
+            </dialog>
+        </section>
+        <section class="affichage">
+            <div class="affichage-card">
+                    <img class="img" src="assets/placeholder.png" alt="">
+                <div class="affichage-info">
+                    <div class="flex-it justify">
+                        <p class="affichage-card-name">Basilic</p>
+                        <p class="affichage-card-state">Stock critique</p>
+                    </div>
+                    <p class="affichage-card-smart"><i>Ocimum basilicum</i></p>
+                    <div class="flex-it gap">
+                        <p class="genre">Aromatique</p>
+                        <p class="genre">Plein soleil</p>
+                    </div>
+                    <div class="flex-it justify">
+                        <p class="stock-rupture">3 en stock</p>
+                        <p class="price">15 DH</p>
+                    </div>
+                    <div class="flex-it justify gap">
+                        <button class="modify">Modifier</button>
+                        <button class="delete">Supprimer</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
