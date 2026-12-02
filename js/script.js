@@ -66,7 +66,7 @@ function display(array) {
         destination.textContent = ""
         destination.hidden = true
         empty.removeAttribute("hidden")
-        dashboardupdate(array)
+        dashboardupdate(plants)
         return
     }
     empty.setAttribute("hidden", "true")
@@ -148,7 +148,7 @@ function display(array) {
         div1.append(img, div2)
         destination.append(div1)
     }
-    dashboardupdate(array)
+    dashboardupdate(plants)
 }
 
 function addtolist() {
