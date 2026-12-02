@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FloraDesk</title>
+    <script type="module" src="js/script.js"></script>
     <link rel="stylesheet" href="css/style.css">
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
@@ -22,122 +23,173 @@
         </div>
     </header>
     <main class="gap">
-        <section class="meteo">
-            <p class="meteo-title">Météo de la pépinière</p>
-            <div class="flex-it gap ">
-                <div>
-                    <label class="meteo-search">Ville</label><br>
-                    <select name="" id="" class="meteo-select">
-                        <option value="">select ville</option>
-                    </select>
+        <div class="hero">
+            <section class="meteo">
+                <p class="meteo-title">Météo de la pépinière</p>
+                <div class="desktop">
+                    <div class="meteo-filtre flex-it gap">
+                        <div>
+                            <label class="meteo-search">Ville</label><br>
+                            <select name="" id="" class="meteo-select">
+                                <option value="">select ville</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="meteo-search">Rechercher une ville</label><br>
+                            <input type="text" placeholder="Ex.Nador" class="meteo-select">
+                        </div>
+                    </div>
+                    <p class="heat">24 °C</p>
                 </div>
-                <div>
-                    <label class="meteo-search">Rechercher une ville</label><br>
-                    <input type="text" placeholder="Ex.Nador" class="meteo-select">
+                <p class="wind">Ciel dégagé · Vent 14 km/h · Précip. 0 mm</p>
+                <p class="observation">Forte chaleur : surveiller l’hydratation</p>
+            </section>
+            <section class="dashboard">
+                <div class="dashboard-desktop gap">
+                    <div class="dashboard-card dashboard-card-desktop">
+                        <p class="card-title">Références</p>
+                        <p class="card-value">18</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <p class="card-title">Unités en stock</p>
+                        <p class="card-value">412</p>
+                    </div>
                 </div>
-            </div>
-            <p class="heat">24 °C</p>
-            <p class="wind">Ciel dégagé · Vent 14 km/h · Précip. 0 mm</p>
-            <p class="observation">Forte chaleur : surveiller l’hydratation</p>
-        </section>
-        <section class="dashboard">
-            <div class="dashboard-card">
-                <p class="card-title">Références</p>
-                <p class="card-value">18</p>
-            </div>
-            <div class="dashboard-card">
-                <p class="card-title">Unités en stock</p>
-                <p class="card-value">412</p>
-            </div>
-            <div class="dashboard-card">
-                <p class="card-title">Valeur totale</p>
-                <p class="card-value">38 450 DH</p>
-            </div>
-        </section>
+                <div class="dashboard-card">
+                    <p class="card-title">Valeur totale</p>
+                    <p class="card-value">38 450 DH</p>
+                </div>
+            </section>
+        </div>
         <section class="filter">
             <form action="" class="filter-form">
                 <div class="filter-item">
                     <label for="" class="filter-name">Recherche</label><br>
-                    <input type="text" class="filter-input">
+                    <input type="text" class="filter-input smaller">
                 </div>
                 <div class="filter-item">
                     <label for="" class="filter-name">Catégorie</label><br>
-                    <select name="" id="" class="filter-input">
+                    <select name="" id="filter-category" class="filter-input">
                         <option value="">tout</option>
                     </select>
                 </div>
                 <div class="filter-item">
-                    <label for="" class="filter-name">Tri</label><br>
+                    <label for="" class="filter-name">Tri nom</label><br>
                     <select name="" id="" class="filter-input">
-                        <option value="">Nom(A-Z)</option>
+                        <option value="az">(A-Z)</option>
+                        <option value="za">(Z-A)</option>
                     </select>
                 </div>
-                <button class="filter-item btn">reset</button>
+                <div class="filter-item">
+                    <label for="" class="filter-name">Tri prix</label><br>
+                    <select name="" id="" class="filter-input">
+                        <option value="croissant">croissant</option>
+                        <option value="décroissant">décroissant</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label for="" class="filter-name">Tri quantitée</label><br>
+                    <select name="" id="" class="filter-input">
+                        <option value="croissant">croissant</option>
+                        <option value="décroissant">décroissant</option>
+                    </select>
+                </div>
+                <button class="filter-item btn reset-btn">reset</button>
             </form>
         </section>
         <section>
             <div class="line"></div>
-            <button id="addbtn" class="btn">Ajouter une plante</button>
-            <dialog class="change-form">
+            <button id="add-btn" class="btn btn-desktop">Ajouter une plante</button>
+            <dialog id="add-form" class="change-form ">
                 <p class="form-title">Ajouter / modifier une plante</p>
                 <div>
                     <label for="" class="form-label">Nom</label><br>
-                    <input type="text" class="form-input">
+                    <input id="name" type="text" class="form-input">
+                </div>
+                <div>
+                    <label for="" class="form-label">Nom Scientific</label><br>
+                    <input id="smart-name" type="text" class="form-input">
                 </div>
                 <div>
                     <label for="" class="form-label">Catégorie</label><br>
-                    <select name="" id="" class="form-input">
+                    <select name="" id="category" class="form-input">
                         <option value=""></option>
                     </select>
                 </div>
                 <div>
                     <label for="" class="form-label">Exposition</label><br>
-                    <select name="" id="" class="form-input">
+                    <select name="" id="exposition" class="form-input">
                         <option value=""></option>
                     </select>
                 </div>
                 <div class="flex-it gap">
                     <div>
                         <label for="" class="form-label">Quantité</label><br>
-                        <input type="text" class="form-input">
+                        <input id="quantity" type="text" class="form-input">
                     </div>
                     <div>
                         <label for="" class="form-label">Prix/Unitée (DH)</label><br>
-                        <input type="text" class="form-input">
+                        <input id="price" type="text" class="form-input">
                     </div>
                 </div>
                 <div>
                     <label for="" class="form-label">URL image (optionnelle)</label><br>
-                    <input type="text" class="form-input">
+                    <input id="image" type="text" class="form-input">
                 </div>
-                <button class="btn marg">Enregistrer</button>
+                <button id="submit-btn" class="btn marg">Enregistrer</button>
+                <button id="cancel-btn" class="btn marg">Fermer</button>
             </dialog>
         </section>
-        <section class="affichage">
-            <div class="affichage-card">
+        <section class="desktop-display gap">
+            <div id="destination" class="affichage gap">
+                <div class="affichage-card">
                     <img class="img" src="assets/placeholder.png" alt="">
-                <div class="affichage-info">
-                    <div class="flex-it justify">
-                        <p class="affichage-card-name">Basilic</p>
-                        <p class="affichage-card-state">Stock critique</p>
+                    <div class="affichage-info">
+                        <div class="flex-it justify">
+                            <p class="affichage-card-name">Basilic</p>
+                            <p class="affichage-card-state">Stock critique</p>
+                        </div>
+                        <p class="affichage-card-smart"><i>Ocimum basilicum</i></p>
+                        <div class="flex-it gap marg">
+                            <p class="genre">Aromatique</p>
+                            <p class="genre">Plein soleil</p>
+                        </div>
+                        <div class="flex-it justify">
+                            <p class="stock">3 en stock</p>
+                            <p class="price">15 DH</p>
+                        </div>
+                        <div class="flex-it justify gap marg">
+                            <button id="modify" class="modify">Modifier</button>
+                            <button id="delete" class="delete">Supprimer</button>
+                        </div>
                     </div>
-                    <p class="affichage-card-smart"><i>Ocimum basilicum</i></p>
-                    <div class="flex-it gap">
-                        <p class="genre">Aromatique</p>
-                        <p class="genre">Plein soleil</p>
-                    </div>
-                    <div class="flex-it justify">
-                        <p class="stock-rupture">3 en stock</p>
-                        <p class="price">15 DH</p>
-                    </div>
-                    <div class="flex-it justify gap">
-                        <button class="modify">Modifier</button>
-                        <button class="delete">Supprimer</button>
+                </div>
+                <div class="affichage-card">
+                    <img class="img" src="assets/placeholder.png" alt="">
+                    <div class="affichage-info">
+                        <div class="flex-it justify">
+                            <p class="affichage-card-name">Basilic</p>
+                            <p class="affichage-card-state">Stock critique</p>
+                        </div>
+                        <p class="affichage-card-smart"><i>Ocimum basilicum</i></p>
+                        <div class="flex-it gap marg">
+                            <p class="genre">Aromatique</p>
+                            <p class="genre">Plein soleil</p>
+                        </div>
+                        <div class="flex-it justify">
+                            <p class="stock-rupture">3 en stock</p>
+                            <p class="price">15 DH</p>
+                        </div>
+                        <div class="flex-it justify gap marg">
+                            <button class="modify">Modifier</button>
+                            <button class="delete">Supprimer</button>
+                        </div>
                     </div>
                 </div>
             </div>
+            <p id="empty" class="empty" hidden>aucune plante trouvée</p>
         </section>
     </main>
 </body>
 
-</html> 
+</html>

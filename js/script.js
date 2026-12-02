@@ -1,1 +1,246 @@
- 
+const destination = document.getElementById("destination")
+const normalname = document.getElementById("name")
+const science = document.getElementById("smart-name")
+const category = document.getElementById("category")
+const exposition = document.getElementById("exposition")
+const quantity = document.getElementById("quantity")
+const price = document.getElementById("price")
+const image = document.getElementById("image")
+const submit = document.getElementById("submit-btn")
+const cancel = document.getElementById("cancel-btn")
+const add = document.getElementById("add-btn")
+const form = document.getElementById("add-form")
+const filtercategory = document.getElementById("filter-category")
+const modifybtn = document.getElementById("modify")
+const deletebtn = document.getElementById("delete")
+const empty = document.getElementById("empty")
+
+let plants = []
+let categories = []
+let expositions = []
+let nameregex = /^[a-zA-Z ]{5,}$/
+let numberregex = /^\d{2,}$/
+let boolean = false
+let modnum
+
+async function getAll() {
+    try {
+        const response = await fetch("data.json")
+        const result = await response.json()
+        return result.plants
+    } catch (error) {
+        throw (error)
+    }
+}
+
+getAll()
+plants = await getAll()
+display(plants)
+getcategories(plants)
+getexpositions(plants)
+console.log(plants)
+
+add.addEventListener("click", () => {
+    form.showModal()
+})
+
+submit.addEventListener("click", (e) => {
+    e.preventDefault()
+    addtolist()
+    display(plants)
+})
+
+cancel.addEventListener("click", () => {
+    clean()
+    form.close()
+})
+
+function display(array) {
+    if(array.length == 0){
+        empty.removeAttribute("hidden")
+    }
+    empty.setAttribute("hidden","true")
+    destination.textContent = ""
+    for (let i = 0; i < array.length; i++) {
+        const div1 = document.createElement("div")
+        const img = document.createElement("img")
+        const div2 = document.createElement("div")
+        const div3 = document.createElement("div")
+        const p1 = document.createElement("p")
+        const p2 = document.createElement("p")
+        const p3 = document.createElement("p")
+        const div4 = document.createElement("div")
+        const p4 = document.createElement("p")
+        const p5 = document.createElement("p")
+        const div5 = document.createElement("div")
+        const p6 = document.createElement("p")
+        const p7 = document.createElement("p")
+        const div6 = document.createElement("div")
+        const btn1 = document.createElement("button")
+        const btn2 = document.createElement("button")
+
+        div1.className = "affichage-card"
+        img.className = "img"
+        div2.className = "affichage-info"
+        div3.className = "flex-it justify"
+        p1.className = "affichage-card-name"
+        p2.className = "affichage-card-state"
+        p3.className = "affichage-card-smart"
+        div4.className = "flex-it gap marg"
+        p4.className = "genre"
+        p5.className = "genre"
+        div5.className = "flex-it justify"
+        if (array[i].quantity < 5) {
+            p6.className = "stock-rupture"
+        } else {
+            p6.className = "stock"
+            p2.setAttribute("hidden", "true")
+        }
+        p7.className = "price"
+        div6.className = "flex-it justify gap marg"
+        btn1.className = "modify"
+        btn1.setAttribute("id", "modify")
+
+        btn1.addEventListener("click", (e) => {
+            e.preventDefault()
+            form.showModal()
+            modifyplant(array[i].id)
+        })
+
+        btn2.className = "delete"
+        btn2.setAttribute("id", "delete")
+
+        if (array[i].image != "") {
+            img.setAttribute("src", `${array[i].image}`)
+        } else {
+            img.setAttribute("src", "assets/placeholder.png")
+        }
+        p1.textContent = array[i].name
+        p2.textContent = "Stock critique"
+        p3.textContent = array[i].scientificName
+        p4.textContent = array[i].category
+        p5.textContent = array[i].exposition
+        p6.textContent = array[i].quantity + " en stock"
+        p7.textContent = array[i].price + " DH"
+        btn1.textContent = "Modifier"
+        btn2.textContent = "Supprimer"
+
+        div6.append(btn1, btn2)
+        div5.append(p6, p7)
+        div4.append(p4, p5)
+        div3.append(p1, p2)
+        div2.append(div3, p3, div4, div5, div6)
+        div1.append(img, div2)
+        destination.append(div1)
+    }
+}
+
+function addtolist() {
+    if (normalname.value == "" || science.value == "" || category.value == "" || exposition.value == "" || quantity.value == "" || price.value == "") {
+        window.alert("fill all spaces to proceed")
+        return
+    } else if (!nameregex.test(normalname.value.trim()) || !nameregex.test(science.value.trim())) {
+        window.alert("invalid name entry")
+        return
+    } else if (!numberregex.test(quantity.value.trim()) || !numberregex.test(price.value.trim())) {
+        window.alert("invalid quantity or price entry")
+        return
+    }
+    if (boolean == false) {
+        let temp = {
+            category: category.value,
+            exposition: exposition.value,
+            image: image.value,
+            name: normalname.value,
+            price: price.value,
+            quantity: quantity.value,
+            scientificName: science.value
+        }
+        plants.splice(0, 0, temp)
+        // plants.push(temp)
+        clean()
+        form.close()
+    }else if(boolean == true){
+        savemodify(modnum)
+        boolean = false
+    }
+
+}
+
+function clean() {
+    // category.value = ""
+    // exposition.value = ""
+    image.value = ""
+    normalname.value = ""
+    price.value = ""
+    quantity.value = ""
+    science.value = ""
+}
+
+function getcategories(array) {
+    let x = []
+    for (let i = 0; i < array.length; i++) {
+        x.push(array[i].category)
+        categories = [...new Set([...x])]
+        categories = categories.sort()
+    }
+    category.textContent = ""
+    filtercategory.textContent = ""
+    for (let i = 0; i < categories.length; i++) {
+        let option = document.createElement("option")
+        option.textContent = categories[i]
+        option.setAttribute("value", `${categories[i]}`)
+        category.append(option)
+    }
+    for (let i = 0; i < categories.length; i++) {
+        let option = document.createElement("option")
+        option.textContent = categories[i]
+        option.setAttribute("value", `${categories[i]}`)
+        filtercategory.append(option)
+    }
+}
+
+function getexpositions(array) {
+    let x = []
+    for (let i = 0; i < array.length; i++) {
+        x.push(array[i].exposition)
+        expositions = [...new Set([...x])]
+        expositions = expositions.sort()
+    }
+    exposition.textContent = ""
+    for (let i = 0; i < expositions.length; i++) {
+        let option = document.createElement("option")
+        option.textContent = expositions[i]
+        option.setAttribute("value", `${expositions[i]}`)
+        exposition.append(option)
+    }
+}
+
+function modifyplant(id) {
+    boolean = true
+    for (let i = 0; i < plants.length; i++) {
+        if (plants[i].id == id) {
+            category.value = plants[i].category
+            exposition.value = plants[i].exposition
+            image.value = plants[i].image
+            normalname.value = plants[i].name
+            price.value = plants[i].price
+            quantity.value = plants[i].quantity
+            science.value = plants[i].scientificName
+            modnum = i
+        }
+    }
+}
+
+function savemodify(id) {
+    plants[id].category = category.value
+    plants[id].exposition = exposition.value
+    plants[id].image = image.value
+    plants[id].name = normalname.value
+    plants[id].price = price.value
+    plants[id].quantity = quantity.value
+    plants[id].scientificName = science.value
+
+    clean()
+    form.close()
+}
