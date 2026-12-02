@@ -17,6 +17,9 @@ const empty = document.getElementById("empty")
 const reference = document.getElementById("reference")
 const stock = document.getElementById("stock")
 const value = document.getElementById("value")
+const search = document.getElementById("search")
+const tri = document.getElementById("tri")
+const resetbtn = document.getElementById("resetbtn")
 
 let plants = []
 let categories = []
@@ -59,12 +62,14 @@ cancel.addEventListener("click", () => {
 })
 
 function display(array) {
-    if(array.length == 0){
+    if (array.length == 0) {
+        destination.textContent = ""
+        destination.hidden = true
         empty.removeAttribute("hidden")
         dashboardupdate(array)
         return
     }
-    empty.setAttribute("hidden","true")
+    empty.setAttribute("hidden", "true")
     destination.textContent = ""
     for (let i = 0; i < array.length; i++) {
         const div1 = document.createElement("div")
@@ -115,7 +120,7 @@ function display(array) {
         btn2.className = "delete"
         btn2.setAttribute("id", "delete")
 
-        btn2.addEventListener("click",(e)=>{
+        btn2.addEventListener("click", (e) => {
             e.preventDefault()
             deleteplant(array[i].id)
         })
@@ -171,7 +176,7 @@ function addtolist() {
         // plants.push(temp)
         clean()
         form.close()
-    }else if(boolean == true){
+    } else if (boolean == true) {
         savemodify(modnum)
         boolean = false
     }
@@ -196,7 +201,7 @@ function getcategories(array) {
         categories = categories.sort()
     }
     category.textContent = ""
-    filtercategory.textContent = ""
+    // filtercategory.textContent = ""
     for (let i = 0; i < categories.length; i++) {
         let option = document.createElement("option")
         option.textContent = categories[i]
@@ -256,17 +261,17 @@ function savemodify(id) {
     form.close()
 }
 
-function deleteplant(id){
+function deleteplant(id) {
     for (let i = 0; i < plants.length; i++) {
-        if(plants[i].id == id){
-            plants.splice(i,1)
+        if (plants[i].id == id) {
+            plants.splice(i, 1)
             console.log(plants)
             display(plants)
         }
     }
 }
 
-function dashboardupdate(array){
+function dashboardupdate(array) {
     reference.textContent = array.length
 
     let total = 0
@@ -277,8 +282,120 @@ function dashboardupdate(array){
 
     let inventory = 0
     for (let i = 0; i < array.length; i++) {
-        let temp = Number(array[i].quantity)*Number(array[i].price)
+        let temp = Number(array[i].quantity) * Number(array[i].price)
         inventory = inventory + temp
     }
-    value.textContent = inventory + "DH"
+    value.textContent = inventory + " DH"
 }
+
+function precisedisplay() {
+    let searchvalue = search.value.toLowerCase().trim()
+    let searchresult = plants.filter(item => item.name.toLowerCase().includes(searchvalue)
+        || item.scientificName.toLowerCase().includes(searchvalue))
+
+    if (filtercategory.value != "") {
+        searchresult = searchresult.filter(item => item.category == filtercategory.value)
+    }
+    let triresult = searchresult
+    console.log(triresult)
+    if (tri.value != "") {
+        if (tri.value == "az") {
+            triresult = triresult.sort((a, b) => a.name.localeCompare(b.name))
+            display(triresult)
+        }
+        if (tri.value == "za") {
+            triresult = triresult.sort((a, b) => b.name.localeCompare(a.name))
+            display(triresult)
+        }
+        if (tri.value == "prixcroissant") {
+            prixcroissant(triresult)
+            display(triresult)
+        }
+        if (tri.value == "prixdecroissant") {
+            prixdecroissant(triresult)
+            display(triresult)
+        }
+        if(tri.value == "quantitycroissant"){
+            quantitycroissant(triresult)
+            display(triresult)
+        }
+        if(tri.value == "quantitydecroissant"){
+            quantitydecroissant(triresult)
+            display(triresult)
+        }
+        return
+    }
+
+    display(searchresult)
+}
+
+function prixcroissant(arr) {
+    for (let i = 0; i < arr.length - 1; i++) {
+        for (let j = i + 1; j < arr.length; j++) {
+            let temp
+            if (arr[i].price > arr[j].price) {
+                temp = arr[i]
+                arr[i] = arr[j]
+                arr[j] = temp
+            }
+        }
+    }
+    return arr
+}
+
+function prixdecroissant(arr) {
+    for (let i = 0; i < arr.length - 1; i++) {
+        for (let j = i + 1; j < arr.length; j++) {
+            let temp
+            if (arr[i].price < arr[j].price) {
+                temp = arr[i]
+                arr[i] = arr[j]
+                arr[j] = temp
+            }
+        }
+    }
+    return arr
+}
+
+function quantitycroissant(arr){
+    for (let i = 0; i < arr.length - 1; i++) {
+        for (let j = i + 1; j < arr.length; j++) {
+            let temp
+            if (arr[i].quantity > arr[j].quantity) {
+                temp = arr[i]
+                arr[i] = arr[j]
+                arr[j] = temp
+            }
+        }
+    }
+    return arr
+}
+
+function quantitydecroissant(arr){
+    for (let i = 0; i < arr.length - 1; i++) {
+        for (let j = i + 1; j < arr.length; j++) {
+            let temp
+            if (arr[i].quantity < arr[j].quantity) {
+                temp = arr[i]
+                arr[i] = arr[j]
+                arr[j] = temp
+            }
+        }
+    }
+    return arr
+}
+
+function filterreset(){
+    tri.value = ""
+    filtercategory.value = ""
+    search.value = ""
+}
+
+search.addEventListener("input", precisedisplay)
+filtercategory.addEventListener("change", precisedisplay)
+tri.addEventListener("change", precisedisplay)
+resetbtn.addEventListener("click",(e)=>{
+    e.preventDefault()
+    filterreset()
+    display(plants)
+})

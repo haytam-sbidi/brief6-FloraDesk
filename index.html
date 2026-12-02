@@ -65,36 +65,27 @@
             <form action="" class="filter-form">
                 <div class="filter-item">
                     <label for="" class="filter-name">Recherche</label><br>
-                    <input type="text" class="filter-input smaller">
+                    <input id="search" type="text" class="filter-input smaller">
                 </div>
                 <div class="filter-item">
                     <label for="" class="filter-name">Catégorie</label><br>
                     <select name="" id="filter-category" class="filter-input">
-                        <option value="">tout</option>
+                        <option value="">Tout</option>
                     </select>
                 </div>
                 <div class="filter-item">
-                    <label for="" class="filter-name">Tri nom</label><br>
-                    <select name="" id="" class="filter-input">
+                    <label for="" class="filter-name">Tri</label><br>
+                    <select name="" id="tri" class="filter-input">
+                        <option value="">None</option>
                         <option value="az">(A-Z)</option>
                         <option value="za">(Z-A)</option>
+                        <option value="prixcroissant">prix croissant</option>
+                        <option value="prixdecroissant">prix décroissant</option>
+                        <option value="quantitycroissant">quantitée croissant</option>
+                        <option value="quantitydecroissant">quantitée décroissant</option>
                     </select>
                 </div>
-                <div class="filter-item">
-                    <label for="" class="filter-name">Tri prix</label><br>
-                    <select name="" id="" class="filter-input">
-                        <option value="croissant">croissant</option>
-                        <option value="décroissant">décroissant</option>
-                    </select>
-                </div>
-                <div class="filter-item">
-                    <label for="" class="filter-name">Tri quantitée</label><br>
-                    <select name="" id="" class="filter-input">
-                        <option value="croissant">croissant</option>
-                        <option value="décroissant">décroissant</option>
-                    </select>
-                </div>
-                <button class="filter-item btn reset-btn">reset</button>
+                <button id="resetbtn" class="filter-item btn reset-btn">reset</button>
             </form>
         </section>
         <section>
