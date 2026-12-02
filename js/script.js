@@ -14,12 +14,15 @@ const filtercategory = document.getElementById("filter-category")
 const modifybtn = document.getElementById("modify")
 const deletebtn = document.getElementById("delete")
 const empty = document.getElementById("empty")
+const reference = document.getElementById("reference")
+const stock = document.getElementById("stock")
+const value = document.getElementById("value")
 
 let plants = []
 let categories = []
 let expositions = []
 let nameregex = /^[a-zA-Z ]{5,}$/
-let numberregex = /^\d{2,}$/
+let numberregex = /^\d{1,}$/
 let boolean = false
 let modnum
 
@@ -58,6 +61,8 @@ cancel.addEventListener("click", () => {
 function display(array) {
     if(array.length == 0){
         empty.removeAttribute("hidden")
+        dashboardupdate(array)
+        return
     }
     empty.setAttribute("hidden","true")
     destination.textContent = ""
@@ -110,6 +115,11 @@ function display(array) {
         btn2.className = "delete"
         btn2.setAttribute("id", "delete")
 
+        btn2.addEventListener("click",(e)=>{
+            e.preventDefault()
+            deleteplant(array[i].id)
+        })
+
         if (array[i].image != "") {
             img.setAttribute("src", `${array[i].image}`)
         } else {
@@ -133,6 +143,7 @@ function display(array) {
         div1.append(img, div2)
         destination.append(div1)
     }
+    dashboardupdate(array)
 }
 
 function addtolist() {
@@ -243,4 +254,31 @@ function savemodify(id) {
 
     clean()
     form.close()
+}
+
+function deleteplant(id){
+    for (let i = 0; i < plants.length; i++) {
+        if(plants[i].id == id){
+            plants.splice(i,1)
+            console.log(plants)
+            display(plants)
+        }
+    }
+}
+
+function dashboardupdate(array){
+    reference.textContent = array.length
+
+    let total = 0
+    for (let i = 0; i < array.length; i++) {
+        total = total + Number(array[i].quantity)
+    }
+    stock.textContent = total
+
+    let inventory = 0
+    for (let i = 0; i < array.length; i++) {
+        let temp = Number(array[i].quantity)*Number(array[i].price)
+        inventory = inventory + temp
+    }
+    value.textContent = inventory + "DH"
 }
