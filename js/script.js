@@ -433,6 +433,7 @@ filtercategory.addEventListener("change", precisedisplay)
 tri.addEventListener("change", precisedisplay)
 resetbtn.addEventListener("click", (e) => {
     e.preventDefault()
+    destination.style.display = "grid"
     filterreset()
     display(plants)
 })
