@@ -24,6 +24,7 @@ const namealrt = document.getElementById("name-alert")
 const sciencealrt = document.getElementById("science-alert")
 const quantityalrt = document.getElementById("quantity-alert")
 const pricealrt = document.getElementById("price-alert")
+const linkalrt = document.getElementById("link-alert")
 const displaysection = document.getElementById("display-section")
 
 let plants = []
@@ -31,6 +32,7 @@ let categories = []
 let expositions = []
 let nameregex = /^[a-zA-Z ]{3,}$/
 let numberregex = /^\d{1,}$/
+let linkregex = /^https?:\/\/.+/
 let boolean = false
 let modnum
 
@@ -186,6 +188,12 @@ function addtolist() {
         pricealrt.removeAttribute("hidden")
         price.classList.add("alert-border")
         return
+    } else if (image.value != "") {
+        if (!linkregex.test(image.value)) {
+            linkalrt.removeAttribute("hidden")
+            image.classList.add("alert-border")
+            return
+        }
     }
 
     if (boolean == false) {
@@ -217,16 +225,18 @@ function clean() {
     science.value = ""
 }
 
-function regexclean(){
+function regexclean() {
     normalname.classList.remove("alert-border")
     science.classList.remove("alert-border")
     quantity.classList.remove("alert-border")
     price.classList.remove("alert-border")
+    image.classList.remove("alert-border")
 
     namealrt.setAttribute("hidden", "true")
     sciencealrt.setAttribute("hidden", "true")
     quantityalrt.setAttribute("hidden", "true")
     pricealrt.setAttribute("hidden", "true")
+    linkalrt.setAttribute("hidden","true")
 }
 
 function getcategories(array) {
