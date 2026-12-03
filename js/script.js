@@ -20,11 +20,16 @@ const value = document.getElementById("value")
 const search = document.getElementById("search")
 const tri = document.getElementById("tri")
 const resetbtn = document.getElementById("resetbtn")
+const namealrt = document.getElementById("name-alert")
+const sciencealrt = document.getElementById("science-alert")
+const quantityalrt = document.getElementById("quantity-alert")
+const pricealrt = document.getElementById("price-alert")
+const displaysection = document.getElementById("display-section")
 
 let plants = []
 let categories = []
 let expositions = []
-let nameregex = /^[a-zA-Z ]{5,}$/
+let nameregex = /^[a-zA-Z ]{3,}$/
 let numberregex = /^\d{1,}$/
 let boolean = false
 let modnum
@@ -52,6 +57,7 @@ add.addEventListener("click", () => {
 
 submit.addEventListener("click", (e) => {
     e.preventDefault()
+    regexclean()
     addtolist()
     display(plants)
 })
@@ -64,7 +70,8 @@ cancel.addEventListener("click", () => {
 function display(array) {
     if (array.length == 0) {
         destination.textContent = ""
-        destination.hidden = true
+        destination.style.display = "none"
+        displaysection.style.justifyContent = "center"
         empty.removeAttribute("hidden")
         dashboardupdate(plants)
         return
@@ -152,16 +159,34 @@ function display(array) {
 }
 
 function addtolist() {
-    if (normalname.value == "" || science.value == "" || category.value == "" || exposition.value == "" || quantity.value == "" || price.value == "") {
-        window.alert("fill all spaces to proceed")
+    if (normalname.value == "" && science.value == "" && quantity.value == "" && price.value == "") {
+        namealrt.removeAttribute("hidden")
+        normalname.classList.add("alert-border")
+        sciencealrt.removeAttribute("hidden")
+        science.classList.add("alert-border")
+        quantityalrt.removeAttribute("hidden")
+        quantity.classList.add("alert-border")
+        pricealrt.removeAttribute("hidden")
+        price.classList.add("alert-border")
         return
-    } else if (!nameregex.test(normalname.value.trim()) || !nameregex.test(science.value.trim())) {
-        window.alert("invalid name entry")
+    } else if (!nameregex.test(normalname.value.trim())) {
+        namealrt.removeAttribute("hidden")
+        normalname.classList.add("alert-border")
         return
-    } else if (!numberregex.test(quantity.value.trim()) || !numberregex.test(price.value.trim())) {
-        window.alert("invalid quantity or price entry")
+    } else if (!nameregex.test(science.value.trim())) {
+        sciencealrt.removeAttribute("hidden")
+        science.classList.add("alert-border")
+        return
+    } else if (!numberregex.test(quantity.value.trim())) {
+        quantityalrt.removeAttribute("hidden")
+        quantity.classList.add("alert-border")
+        return
+    } else if (!numberregex.test(price.value.trim())) {
+        pricealrt.removeAttribute("hidden")
+        price.classList.add("alert-border")
         return
     }
+
     if (boolean == false) {
         let temp = {
             category: category.value,
@@ -184,13 +209,23 @@ function addtolist() {
 }
 
 function clean() {
-    // category.value = ""
-    // exposition.value = ""
     image.value = ""
     normalname.value = ""
     price.value = ""
     quantity.value = ""
     science.value = ""
+}
+
+function regexclean(){
+    normalname.classList.remove("alert-border")
+    science.classList.remove("alert-border")
+    quantity.classList.remove("alert-border")
+    price.classList.remove("alert-border")
+
+    namealrt.setAttribute("hidden", "true")
+    sciencealrt.setAttribute("hidden", "true")
+    quantityalrt.setAttribute("hidden", "true")
+    pricealrt.setAttribute("hidden", "true")
 }
 
 function getcategories(array) {
@@ -315,11 +350,11 @@ function precisedisplay() {
             prixdecroissant(triresult)
             display(triresult)
         }
-        if(tri.value == "quantitycroissant"){
+        if (tri.value == "quantitycroissant") {
             quantitycroissant(triresult)
             display(triresult)
         }
-        if(tri.value == "quantitydecroissant"){
+        if (tri.value == "quantitydecroissant") {
             quantitydecroissant(triresult)
             display(triresult)
         }
@@ -357,7 +392,7 @@ function prixdecroissant(arr) {
     return arr
 }
 
-function quantitycroissant(arr){
+function quantitycroissant(arr) {
     for (let i = 0; i < arr.length - 1; i++) {
         for (let j = i + 1; j < arr.length; j++) {
             let temp
@@ -371,7 +406,7 @@ function quantitycroissant(arr){
     return arr
 }
 
-function quantitydecroissant(arr){
+function quantitydecroissant(arr) {
     for (let i = 0; i < arr.length - 1; i++) {
         for (let j = i + 1; j < arr.length; j++) {
             let temp
@@ -385,7 +420,7 @@ function quantitydecroissant(arr){
     return arr
 }
 
-function filterreset(){
+function filterreset() {
     tri.value = ""
     filtercategory.value = ""
     search.value = ""
@@ -394,7 +429,7 @@ function filterreset(){
 search.addEventListener("input", precisedisplay)
 filtercategory.addEventListener("change", precisedisplay)
 tri.addEventListener("change", precisedisplay)
-resetbtn.addEventListener("click",(e)=>{
+resetbtn.addEventListener("click", (e) => {
     e.preventDefault()
     filterreset()
     display(plants)

@@ -27,13 +27,7 @@
             <section class="meteo">
                 <p class="meteo-title">Météo de la pépinière</p>
                 <div class="desktop">
-                    <div class="meteo-filtre flex-it gap">
-                        <div>
-                            <label class="meteo-search">Ville</label><br>
-                            <select name="" id="" class="meteo-select">
-                                <option value="">select ville</option>
-                            </select>
-                        </div>
+                    <div class="meteo-filtre gap">
                         <div>
                             <label class="meteo-search">Rechercher une ville</label><br>
                             <input type="text" placeholder="Ex.Nador" class="meteo-select">
@@ -96,10 +90,12 @@
                 <div>
                     <label for="" class="form-label">Nom</label><br>
                     <input id="name" type="text" class="form-input">
+                    <p id="name-alert" class="alert" hidden>Le mot doit contenir plus de 3 charactères</p>
                 </div>
                 <div>
                     <label for="" class="form-label">Nom Scientific</label><br>
                     <input id="smart-name" type="text" class="form-input">
+                    <p id="science-alert" class="alert" hidden>Le mot doit contenir plus de 3 charactères</p>
                 </div>
                 <div>
                     <label for="" class="form-label">Catégorie</label><br>
@@ -116,11 +112,13 @@
                 <div class="flex-it gap">
                     <div>
                         <label for="" class="form-label">Quantité</label><br>
-                        <input id="quantity" type="text" class="form-input">
+                        <input id="quantity" type="number" class="form-input">
+                        <p id="quantity-alert" class="alert" hidden>Veuillez saisir une quantitée positif ou nul</p>
                     </div>
                     <div>
                         <label for="" class="form-label">Prix/Unitée (DH)</label><br>
-                        <input id="price" type="text" class="form-input">
+                        <input id="price" type="number" class="form-input">
+                        <p id="price-alert" class="alert" hidden>Veuillez saisir un prix positif ou nul</p>
                     </div>
                 </div>
                 <div>
@@ -131,7 +129,7 @@
                 <button id="cancel-btn" class="btn marg">Fermer</button>
             </dialog>
         </section>
-        <section class="desktop-display gap">
+        <section id="display-section" class="desktop-display gap">
             <div id="destination" class="affichage gap">
                 <div class="affichage-card">
                     <img class="img" src="assets/placeholder.png" alt="">
