@@ -63,6 +63,7 @@ submit.addEventListener("click", (e) => {
 })
 
 cancel.addEventListener("click", () => {
+    regexclean()
     clean()
     form.close()
 })
@@ -324,6 +325,7 @@ function dashboardupdate(array) {
 }
 
 function precisedisplay() {
+    destination.style.display = "grid"
     let searchvalue = search.value.toLowerCase().trim()
     let searchresult = plants.filter(item => item.name.toLowerCase().includes(searchvalue)
         || item.scientificName.toLowerCase().includes(searchvalue))
