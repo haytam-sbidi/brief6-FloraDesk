@@ -57,7 +57,7 @@ plants = await getAll()
 display(plants)
 getcategories(plants)
 getexpositions(plants)
-console.log(plants)
+weatherlocation()
 
 
 
@@ -351,7 +351,6 @@ function deleteplant(id) {
     for (let i = 0; i < plants.length; i++) {
         if (plants[i].id == id) {
             plants.splice(i, 1)
-            console.log(plants)
             display(plants)
         }
     }
@@ -362,17 +361,10 @@ function dashboardupdate(array) {
     let count = array.filter(item => item.quantity > 0)
     reference.textContent = count.length
 
-    let total = 0
-    for (let i = 0; i < array.length; i++) {
-        total = total + Number(array[i].quantity)
-    }
+    let total = array.reduce((T,plant)=>T + Number(plant.quantity),0)
     stock.textContent = total
 
-    let inventory = 0
-    for (let i = 0; i < array.length; i++) {
-        let temp = Number(array[i].quantity) * Number(array[i].price)
-        inventory = inventory + temp
-    }
+    let inventory = array.reduce((T,plant)=>T + (Number(plant.quantity) * Number(plant.price)),0)
     value.textContent = inventory + " DH"
 }
 
@@ -386,7 +378,6 @@ function precisedisplay() {
         searchresult = searchresult.filter(item => item.category == filtercategory.value)
     }
     let triresult = searchresult
-    console.log(triresult)
     if (tri.value != "") {
         if (tri.value == "az") {
             triresult = triresult.sort((a, b) => a.name.localeCompare(b.name))
@@ -494,8 +485,6 @@ async function weatherlocation() {
     })
 
     const response = await instance.get(`search?name=${weather.value.toLowerCase()}&count=10&language=en&format=json`)
-    // console.log(response.data.results)
-
     city.textContent = ""
     let ref = await response.data.results
     for (let i = 0; i < ref.length; i++) {
@@ -505,7 +494,6 @@ async function weatherlocation() {
         city.append(option)
     }
     citychoice = await response.data.results[0]
-    console.log(citychoice)
 }
 
 async function weatherget() {
@@ -516,7 +504,6 @@ async function weatherget() {
     })
 
     const response = await instance.get(`forecast?latitude=${citychoice.latitude}&longitude=${citychoice.longitude}&current=apparent_temperature,wind_speed_10m,wind_direction_10m,precipitation,rain,cloud_cover`)
-    console.log(response.data)
 
     citystate = response.data
 }
@@ -542,7 +529,7 @@ function weathershow() {
     } else if (citystate.current.rain > 0) {
         rain = "De légères pluies sont attendues."
     } else if (citystate.current.rain > 11) {
-        rain = "Des pluies extrêmes sont attendues."
+        rain = "Des pluies extrêmes sont attendues, veuillez preparer accordement."
     }
 
     observation.textContent = `${rain}`
@@ -596,10 +583,9 @@ resetbtn.addEventListener("click", (e) => {
 
 weather.addEventListener("input", async () => {
     await weatherlocation()
-    weather.addEventListener("change", async () => {
-        console.log(citychoice)
-        await weatherget()
-        weathershow()
-    })
-    // console.log(citychoice)
+})
+
+weather.addEventListener("change", async () => {
+    await weatherget()
+    weathershow()
 })
