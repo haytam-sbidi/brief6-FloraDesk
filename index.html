@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FloraDesk</title>
     <script type="module" src="js/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.7.7/dist/axios.min.js"></script>
     <link rel="stylesheet" href="css/style.css">
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
@@ -28,15 +29,18 @@
                 <p class="meteo-title">Météo de la pépinière</p>
                 <div class="desktop">
                     <div class="meteo-filtre gap">
-                        <div>
+                        <div class="weather-search">
                             <label class="meteo-search">Rechercher une ville</label><br>
-                            <input type="text" placeholder="Ex.Nador" class="meteo-select">
+                            <input id="weather" type="text" list="city" placeholder="Ex.Nador" class="meteo-select">
+                            <datalist id="city">
+                                <option value="marrakesh">marrakesh</option>
+                            </datalist>
                         </div>
                     </div>
-                    <p class="heat">24 °C</p>
+                    <p id="heat" class="heat">24 °C</p>
                 </div>
-                <p class="wind">Ciel dégagé · Vent 14 km/h · Précip. 0 mm</p>
-                <p class="observation">Forte chaleur : surveiller l’hydratation</p>
+                <p id="wind" class="wind">Ciel dégagé · Vent 14 km/h · Précip. 0 mm</p>
+                <p id="observation" class="observation">Forte chaleur : surveiller l’hydratation</p>
             </section>
             <section class="dashboard">
                 <div class="dashboard-desktop gap">

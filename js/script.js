@@ -26,6 +26,11 @@ const quantityalrt = document.getElementById("quantity-alert")
 const pricealrt = document.getElementById("price-alert")
 const linkalrt = document.getElementById("link-alert")
 const displaysection = document.getElementById("display-section")
+const weather = document.getElementById("weather")
+const city = document.getElementById("city")
+const heat = document.getElementById("heat")
+const wind = document.getElementById("wind")
+const observation = document.getElementById("observation")
 
 let plants = []
 let categories = []
@@ -35,6 +40,8 @@ let numberregex = /^\d{1,}$/
 let linkregex = /^https?:\/\/.+/
 let boolean = false
 let modnum
+let citychoice
+let citystate
 
 async function getAll() {
     try {
@@ -46,29 +53,13 @@ async function getAll() {
     }
 }
 
-getAll()
 plants = await getAll()
 display(plants)
 getcategories(plants)
 getexpositions(plants)
 console.log(plants)
 
-add.addEventListener("click", () => {
-    form.showModal()
-})
 
-submit.addEventListener("click", (e) => {
-    e.preventDefault()
-    regexclean()
-    addtolist()
-    display(plants)
-})
-
-cancel.addEventListener("click", () => {
-    regexclean()
-    clean()
-    form.close()
-})
 
 function display(array) {
     if (array.length == 0) {
@@ -161,6 +152,51 @@ function display(array) {
     dashboardupdate(plants)
 }
 
+function regexdisplay() {
+    if (!nameregex.test(normalname.value.trim())) {
+        namealrt.removeAttribute("hidden")
+        normalname.classList.add("alert-border")
+        // return
+    } else {
+        namealrt.setAttribute("hidden", "true")
+        normalname.classList.remove("alert-border")
+    }
+    if (!nameregex.test(science.value.trim())) {
+        sciencealrt.removeAttribute("hidden")
+        science.classList.add("alert-border")
+        // return
+    } else {
+        sciencealrt.setAttribute("hidden", "true")
+        science.classList.remove("alert-border")
+    }
+    if (!numberregex.test(quantity.value.trim())) {
+        quantityalrt.removeAttribute("hidden")
+        quantity.classList.add("alert-border")
+        // return
+    } else {
+        quantityalrt.setAttribute("hidden", "true")
+        quantity.classList.remove("alert-border")
+    }
+    if (!numberregex.test(price.value.trim())) {
+        pricealrt.removeAttribute("hidden")
+        price.classList.add("alert-border")
+        // return
+    } else {
+        pricealrt.setAttribute("hidden", "true")
+        price.classList.remove("alert-border")
+    }
+    if (image.value != "") {
+        if (!linkregex.test(image.value)) {
+            linkalrt.removeAttribute("hidden")
+            image.classList.add("alert-border")
+            // return
+        } else {
+            linkalrt.setAttribute("hidden", "true")
+            image.classList.remove("alert-border")
+        }
+    }
+}
+
 function addtolist() {
     if (normalname.value == "" && science.value == "" && quantity.value == "" && price.value == "") {
         namealrt.removeAttribute("hidden")
@@ -236,7 +272,7 @@ function regexclean() {
     sciencealrt.setAttribute("hidden", "true")
     quantityalrt.setAttribute("hidden", "true")
     pricealrt.setAttribute("hidden", "true")
-    linkalrt.setAttribute("hidden","true")
+    linkalrt.setAttribute("hidden", "true")
 }
 
 function getcategories(array) {
@@ -308,6 +344,10 @@ function savemodify(id) {
 }
 
 function deleteplant(id) {
+    const confirmation = confirm("êtes vous sure?")
+    if (!confirmation) {
+        return
+    }
     for (let i = 0; i < plants.length; i++) {
         if (plants[i].id == id) {
             plants.splice(i, 1)
@@ -315,10 +355,12 @@ function deleteplant(id) {
             display(plants)
         }
     }
+
 }
 
 function dashboardupdate(array) {
-    reference.textContent = array.length
+    let count = array.filter(item => item.quantity > 0)
+    reference.textContent = count.length
 
     let total = 0
     for (let i = 0; i < array.length; i++) {
@@ -438,12 +480,126 @@ function filterreset() {
     search.value = ""
 }
 
+async function weatherlocation() {
+    if (weather.value.trim() == "") {
+        heat.textContent = "- °C"
+        wind.textContent = " - "
+        observation.textContent = "Saisissez une ville à vérifier"
+        return
+    }
+    let url = "https://geocoding-api.open-meteo.com/v1"
+    const instance = axios.create({
+        baseURL: url,
+        timeout: 5000,
+    })
+
+    const response = await instance.get(`search?name=${weather.value.toLowerCase()}&count=10&language=en&format=json`)
+    // console.log(response.data.results)
+
+    city.textContent = ""
+    let ref = await response.data.results
+    for (let i = 0; i < ref.length; i++) {
+        let option = document.createElement("option")
+        option.setAttribute("value", `${ref[i].name}`)
+        option.textContent = `${ref[i].name}`
+        city.append(option)
+    }
+    citychoice = await response.data.results[0]
+    console.log(citychoice)
+}
+
+async function weatherget() {
+    let url = "https://api.open-meteo.com/v1"
+    const instance = axios.create({
+        baseURL: url,
+        timeout: 5000
+    })
+
+    const response = await instance.get(`forecast?latitude=${citychoice.latitude}&longitude=${citychoice.longitude}&current=apparent_temperature,wind_speed_10m,wind_direction_10m,precipitation,rain,cloud_cover`)
+    console.log(response.data)
+
+    citystate = response.data
+}
+
+function weathershow() {
+    let cloudmeter
+    let rain
+
+    heat.textContent = `${citystate.current.apparent_temperature} °C`
+
+    if (citystate.current.cloud_cover == 0) {
+        cloudmeter = "Ciel dégagé"
+    } else if (citystate.current.cloud_cover < 50) {
+        cloudmeter = "Un peu nuageux"
+    } else if (citystate.current.cloud_cover > 50) {
+        cloudmeter = "trop nuageux"
+    }
+
+    wind.textContent = `${cloudmeter} · Vent ${citystate.current.wind_speed_10m} km/h · Précip. ${citystate.current.precipitation} mm`
+
+    if (citystate.current.rain == 0) {
+        rain = "Pas de pluie aujourd'hui ; respectez le calendrier d'arrosage."
+    } else if (citystate.current.rain > 0) {
+        rain = "De légères pluies sont attendues."
+    } else if (citystate.current.rain > 11) {
+        rain = "Des pluies extrêmes sont attendues."
+    }
+
+    observation.textContent = `${rain}`
+}
+
+add.addEventListener("click", () => {
+    form.showModal()
+})
+
+submit.addEventListener("click", (e) => {
+    e.preventDefault()
+    regexclean()
+    addtolist()
+    display(plants)
+})
+
+cancel.addEventListener("click", () => {
+    regexclean()
+    clean()
+    form.close()
+})
+
+normalname.addEventListener("input", () => {
+    regexdisplay()
+})
+science.addEventListener("input", () => {
+    regexdisplay()
+})
+quantity.addEventListener("input", () => {
+    regexdisplay()
+})
+price.addEventListener("input", () => {
+    regexdisplay()
+})
+image.addEventListener("input", () => {
+    regexdisplay()
+})
+
 search.addEventListener("input", precisedisplay)
+
 filtercategory.addEventListener("change", precisedisplay)
+
 tri.addEventListener("change", precisedisplay)
+
 resetbtn.addEventListener("click", (e) => {
     e.preventDefault()
     destination.style.display = "grid"
     filterreset()
     display(plants)
+})
+
+weather.addEventListener("input", async () => {
+    await weatherlocation()
+    weather.addEventListener("change", async () => {
+        console.log(citychoice)
+        await weatherget()
+        weathershow()
+    })
+    // console.log(citychoice)
 })
