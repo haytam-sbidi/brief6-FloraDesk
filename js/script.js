@@ -31,6 +31,7 @@ const city = document.getElementById("city")
 const heat = document.getElementById("heat")
 const wind = document.getElementById("wind")
 const observation = document.getElementById("observation")
+const errormsg = document.getElementById("error")
 
 let plants = []
 let categories = []
@@ -479,12 +480,25 @@ async function weatherlocation() {
         return
     }
     let url = "https://geocoding-api.open-meteo.com/v1"
+    let response
     const instance = axios.create({
         baseURL: url,
         timeout: 5000,
     })
-
-    const response = await instance.get(`search?name=${weather.value.toLowerCase()}&count=10&language=en&format=json`)
+    try {
+        const reponse = await instance.get(`search?name=${weather.value.toLowerCase()}&count=10&language=en&format=json`)
+        response = reponse
+    } catch (error) {
+        if(error.response){
+            throw new Error("Problème de serveur, réessayez plus tard.")
+        }
+        if(error.request){
+            throw new Error("Erreur d'internet, vérifiez votre connexion.")
+        }
+        throw error
+    }
+    
+    
     city.textContent = ""
     let ref = await response.data.results
     for (let i = 0; i < ref.length; i++) {
@@ -502,13 +516,26 @@ async function weatherget() {
         baseURL: url,
         timeout: 5000
     })
-
-    const response = await instance.get(`forecast?latitude=${citychoice.latitude}&longitude=${citychoice.longitude}&current=apparent_temperature,wind_speed_10m,wind_direction_10m,precipitation,rain,cloud_cover`)
+    let response
+    try {
+        const reponse = await instance.get(`forecast?latitude=${citychoice.latitude}&longitude=${citychoice.longitude}&current=apparent_temperature,wind_speed_10m,wind_direction_10m,precipitation,rain,cloud_cover,showers&forecast_days=1`)
+        response = reponse
+    } catch (error) {
+        if(error.response){
+            throw new Error("Problème de serveur, réessayez plus tard.")
+        }
+        if(error.request){
+            throw new Error("Erreur d'internet, vérifiez votre connexion.")
+        }
+        throw error
+    }
+    // const response = await instance.get(`forecast?latitude=${citychoice.latitude}&longitude=${citychoice.longitude}&current=apparent_temperature,wind_speed_10m,wind_direction_10m,precipitation,rain,cloud_cover`)
 
     citystate = response.data
 }
 
 function weathershow() {
+    console.log(citystate.current)
     let cloudmeter
     let rain
 
@@ -586,6 +613,11 @@ weather.addEventListener("input", async () => {
 })
 
 weather.addEventListener("change", async () => {
-    await weatherget()
-    weathershow()
+    try {
+        await weatherget()
+        weathershow()
+    } catch (error) {
+        errormsg.textContent = error
+    }
+    
 })
