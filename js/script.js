@@ -36,7 +36,7 @@ const errormsg = document.getElementById("error")
 let plants = []
 let categories = []
 let expositions = []
-let nameregex = /^[a-zA-Z ]{3,}$/
+let nameregex = /^[a-zA-ZÀ-ÿ ]{3,}$/
 let numberregex = /^\d{1,}$/
 let linkregex = /^https?:\/\/.+/
 let boolean = false
@@ -54,11 +54,28 @@ async function getAll() {
     }
 }
 
-plants = await getAll()
+if (!localStorage.getItem("plants")) {
+    const plantlist = await getAll()
+    localStorage.setItem("plants", JSON.stringify(plantlist))
+}
+plants = JSON.parse(localStorage.getItem("plants"))
+
+async function weaterkeep() {
+    if (localStorage.getItem("city")) {
+        citychoice = JSON.parse(localStorage.getItem("city"))
+        await weatherget()
+        weathershow()
+    }else{
+        citychoice = ""
+        weatherlocation()
+    }
+}
+
 display(plants)
 getcategories(plants)
 getexpositions(plants)
-weatherlocation()
+// weatherlocation()
+weaterkeep()
 
 
 
@@ -252,6 +269,7 @@ function addtolist() {
         boolean = false
     }
 
+    localStorage.setItem("plants", JSON.stringify(plants))
 }
 
 function clean() {
@@ -340,6 +358,8 @@ function savemodify(id) {
     plants[id].quantity = quantity.value
     plants[id].scientificName = science.value
 
+    localStorage.setItem("plants", JSON.stringify(plants))
+
     clean()
     form.close()
 }
@@ -356,16 +376,17 @@ function deleteplant(id) {
         }
     }
 
+    localStorage.setItem("plants", JSON.stringify(plants))
 }
 
 function dashboardupdate(array) {
     let count = array.filter(item => item.quantity > 0)
     reference.textContent = count.length
 
-    let total = array.reduce((T,plant)=>T + Number(plant.quantity),0)
+    let total = array.reduce((T, plant) => T + Number(plant.quantity), 0)
     stock.textContent = total
 
-    let inventory = array.reduce((T,plant)=>T + (Number(plant.quantity) * Number(plant.price)),0)
+    let inventory = array.reduce((T, plant) => T + (Number(plant.quantity) * Number(plant.price)), 0)
     value.textContent = inventory + " DH"
 }
 
@@ -489,16 +510,16 @@ async function weatherlocation() {
         const reponse = await instance.get(`search?name=${weather.value.toLowerCase()}&count=10&language=en&format=json`)
         response = reponse
     } catch (error) {
-        if(error.response){
+        if (error.response) {
             throw new Error("Problème de serveur, réessayez plus tard.")
         }
-        if(error.request){
+        if (error.request) {
             throw new Error("Erreur d'internet, vérifiez votre connexion.")
         }
         throw error
     }
-    
-    
+
+
     city.textContent = ""
     let ref = await response.data.results
     for (let i = 0; i < ref.length; i++) {
@@ -508,6 +529,7 @@ async function weatherlocation() {
         city.append(option)
     }
     citychoice = await response.data.results[0]
+    localStorage.setItem("city", JSON.stringify(citychoice))
 }
 
 async function weatherget() {
@@ -521,10 +543,10 @@ async function weatherget() {
         const reponse = await instance.get(`forecast?latitude=${citychoice.latitude}&longitude=${citychoice.longitude}&current=apparent_temperature,wind_speed_10m,wind_direction_10m,precipitation,rain,cloud_cover,showers&forecast_days=1`)
         response = reponse
     } catch (error) {
-        if(error.response){
+        if (error.response) {
             throw new Error("Problème de serveur, réessayez plus tard.")
         }
-        if(error.request){
+        if (error.request) {
             throw new Error("Erreur d'internet, vérifiez votre connexion.")
         }
         throw error
@@ -617,7 +639,8 @@ weather.addEventListener("change", async () => {
         await weatherget()
         weathershow()
     } catch (error) {
-        errormsg.textContent = error
+        if (error.response || error.request) {
+            errormsg.textContent = error
+        }
     }
-    
 })
