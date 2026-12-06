@@ -37,7 +37,7 @@ let plants = []
 let categories = []
 let expositions = []
 let nameregex = /^[a-zA-ZÀ-ÿ ]{3,}$/
-let numberregex = /^\d{1,}$/
+let numberregex = /^\d+(\.\d+)?$/
 let linkregex = /^https?:\/\/.+/
 let boolean = false
 let modnum
